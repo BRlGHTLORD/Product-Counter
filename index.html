@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mobile Product Counter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header class="top-bar">
+    <h2>Product Counter</h2>
+
+    <div class="top-actions">
+        <button onclick="viewFiles()" title="Saved Files">
+            <span class="material-icons">folder</span>
+        </button>
+
+        <button onclick="toggleView()" title="Compact / Large">
+            <span class="material-icons">view_agenda</span>
+        </button>
+
+        <button onclick="toggleTheme()" title="Dark Mode">
+            <span class="material-icons">dark_mode</span>
+        </button>
+    </div>
+</header>
+
+<div id="productList"></div>
+
+<div class="action-bar">
+    <button class="secondary-btn" onclick="addRow()">
+        <span class="material-icons">add</span>
+        Add Product
+    </button>
+
+    <button class="secondary-btn" onclick="saveEntry()">
+        <span class="material-icons">save</span>
+        Save Entry
+    </button>
+</div>
+
+<!-- SAVED FILES MODAL -->
+<div id="savedFilesModal" class="modal hidden">
+
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <button onclick="closeSavedFiles()">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h3>Saved Entries</h3>
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search saved entries..."
+            oninput="searchEntries()"
+        >
+
+        <div class="sort-buttons">
+            <button onclick="sortByDate()">Sort by Date</button>
+            <button onclick="sortByName()">Sort by Name</button>
+        </div>
+
+        <div id="savedFilesContent"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

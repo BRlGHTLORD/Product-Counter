@@ -1,0 +1,229 @@
+:root {
+    --bg: #f2f5f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --primary: #3b82f6;
+    --accent: #16a34a;
+    --danger: #ef4444;
+    --qty: #9333ea;
+    --shadow: rgba(0,0,0,0.1);
+}
+
+body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e5e7eb;
+    --shadow: rgba(0,0,0,0.6);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 10px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.top-actions button {
+    background: var(--card);
+    border: none;
+    padding: 6px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px var(--shadow);
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+    background: var(--card);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    box-shadow: 0 6px 14px var(--shadow);
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.row {
+    margin-bottom: 6px;
+}
+
+/* SMALLER PRODUCT NAME */
+.product-name input {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5f5;
+}
+
+/* QUANTITY COLOR */
+.quantity {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--qty);
+}
+
+/* ACTION BUTTONS (SMALLER) */
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary);
+    color: white;
+}
+
+.actions button:last-child {
+    background: #64748b;
+}
+
+/* DELETE BUTTON */
+.delete button {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: none;
+    background: var(--danger);
+    color: white;
+}
+
+/* ===== BOTTOM ACTION BAR ===== */
+.action-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.secondary-btn {
+    flex: 1;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent);
+    color: white;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-sheet {
+    background: var(--card);
+    height: 92%;
+    border-radius: 20px 20px 0 0;
+    padding: 12px;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.modal-header button {
+    background: none;
+    border: none;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+/* SORT */
+.sort-buttons {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.sort-buttons button {
+    flex: 1;
+    padding: 6px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* SAVED ENTRY CARD */
+.modal-content {
+    background: var(--card);
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+/* SAVED ENTRY ACTIONS */
+.saved-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.saved-actions button {
+    padding: 6px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: none;
+    background: #e5e7eb;
+}
+
+/* FAVORITE */
+.favorite {
+    color: #f59e0b;
+    font-weight: bold;
+}
+
+/* COMPACT MODE */
+body.compact .product-card {
+    padding: 6px;
+}
